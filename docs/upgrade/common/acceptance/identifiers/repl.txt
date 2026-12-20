@@ -1,0 +1,3 @@
+; (scheme repl) の必須識別子。R7RS-small 誤記修正版の付録A(Standard Libraries)から抜き出した。
+; 出典: https://standards.scheme.org/corrected-r7rs/r7rs-Z-H-10.html
+interaction-environment

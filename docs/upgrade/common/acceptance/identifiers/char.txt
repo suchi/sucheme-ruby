@@ -1,0 +1,24 @@
+; (scheme char) の必須識別子。R7RS-small 誤記修正版の付録A(Standard Libraries)から抜き出した。
+; 出典: https://standards.scheme.org/corrected-r7rs/r7rs-Z-H-10.html
+char-alphabetic?
+char-ci<=?
+char-ci<?
+char-ci=?
+char-ci>=?
+char-ci>?
+char-downcase
+char-foldcase
+char-lower-case?
+char-numeric?
+char-upcase
+char-upper-case?
+char-whitespace?
+digit-value
+string-ci<=?
+string-ci<?
+string-ci=?
+string-ci>=?
+string-ci>?
+string-downcase
+string-foldcase
+string-upcase

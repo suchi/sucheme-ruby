@@ -1,0 +1,64 @@
+# Dependabot configuration.
+#
+# SECURITY: the `cooldown` blocks are a supply-chain-attack defense. They delay
+# update PRs until a new release has been public for 7 days, giving the
+# community time to detect malicious releases. Do NOT remove or disable them
+# without the user's explicit approval (AGENTS.md: security).
+# Every ecosystem listed here must have `cooldown: default-days: 7`.
+#
+# <package-ecosystem> を、このリポジトリのパッケージマネージャに合わせて埋める
+# (例: gomod、pip、uv、bundler、cargo、npm)。使っていないものは書かない。
+
+version: 2
+updates:
+  - package-ecosystem: "<package-ecosystem>"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    labels:
+      - "dependencies"
+    groups:
+      non-majors:
+        update-types:
+          - "minor"
+          - "patch"
+
+  # Web 版の依存(docs/upgrade/common/web-runtime.md の「2. 依存」)。
+  # <web-directory> を Web 用のディレクトリに合わせる。Web 用のディレクトリは、
+  # ネイティブ版のパッケージの定義とは別のディレクトリにする(ネイティブ版が npm を
+  # 使う場合も同じ)。Web 用のディレクトリに package.json とロックファイルが無い
+  # あいだは、この項目を書かない。それらを足す PR で、この項目も足す。
+  # Web 版が npm 以外のパッケージマネージャの依存を持つなら(Web 用のディレクトリの
+  # Cargo.lock など)、下の npm の項目とは別に、その ecosystem の項目を同じ directory で
+  # 書く。npm の依存を持たない Web 版なら、npm の項目は書かずに、その項目だけを書く。
+  # 同じ ecosystem と directory の項目を2つ書かない(実装の言語が npm を使う場合、
+  # Web 用の npm の項目は下の1つだけである)。
+  - package-ecosystem: "npm"
+    directory: "/<web-directory>"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    labels:
+      - "dependencies"
+    groups:
+      non-majors:
+        update-types:
+          - "minor"
+          - "patch"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    labels:
+      - "dependencies"
+    groups:
+      non-majors:
+        update-types:
+          - "minor"
+          - "patch"

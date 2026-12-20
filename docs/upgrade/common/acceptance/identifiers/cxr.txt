@@ -1,0 +1,26 @@
+; (scheme cxr) の必須識別子。R7RS-small 誤記修正版の付録A(Standard Libraries)から抜き出した。
+; 出典: https://standards.scheme.org/corrected-r7rs/r7rs-Z-H-10.html
+caaaar
+caaadr
+caaar
+caadar
+caaddr
+caadr
+cadaar
+cadadr
+cadar
+caddar
+cadddr
+caddr
+cdaaar
+cdaadr
+cdaar
+cdadar
+cdaddr
+cdadr
+cddaar
+cddadr
+cddar
+cdddar
+cddddr
+cdddr

@@ -1,0 +1,16 @@
+;;; title: writeとdisplayの外部表現
+;;; standard: r5rs
+;;; expect: (1 . 2)
+;;; expect: (1 (2 3) . 4)
+;;; expect: (a b c)
+;;; expect: (a "b\\c" #\c)
+;;; expect: (#t #f () 0 -5)
+(write '(1 . 2))
+(newline)
+(write '(1 (2 3) . 4))
+(newline)
+(display '(a "b" #\c))
+(newline)
+(write '(a "b\\c" #\c))
+(newline)
+(display (list #t #f '() 0 -5))
